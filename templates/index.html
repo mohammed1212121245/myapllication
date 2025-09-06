@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+<div class="col-lg-8 mb-3">
+<div class="card p-3 shadow-lg mb-3">
+<h4 class="text-primary">Live Vehicle Map</h4>
+<div id="map" style="height:450px;"></div>
+</div>
+</div>
+<div class="col-lg-4 mb-3">
+<div class="card p-3 shadow-lg mb-3 bg-light">
+<h4 class="text-success">Fleet</h4>
+<ul class="list-group" id="vehicle-list">
+{% for v in vehicles %}
+<li class="list-group-item list-group-item-action">
+<strong>{{ v.name }}</strong> ({{ v.vehicle_type or '—' }}) • {{ v.license_plate or '—' }}
+<br>Status: {{ v.status }}
+</li>
+{% endfor %}
+</ul>
+</div>
+</div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const map = L.map('map').setView([31.95, 35.91], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+const markers = {};
+async function loadVehicles(){
+const res = await fetch('/api/vehicles');
+const data = await res.json();
+data.forEach(v=>{
+if(v.lat && v.lng){
+if(markers[v.id]) markers[v.id].setLatLng([v.lat,v.lng]);
+else markers[v.id] = L.circleMarker([v.lat,v.lng],{color:v.status=='idle'?'green':'orange',radius:8}).addTo(map).bindPopup(v.name);
+}
+});
+}
+loadVehicles(); setInterval(loadVehicles,5000);
+</script>
+{% endblock %}

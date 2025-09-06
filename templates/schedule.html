@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-lg p-4 mb-4">
+<h3 class="text-primary mb-3">Schedule a Shipment</h3>
+<form method="POST" action="{{ url_for('schedule') }}" id="scheduleForm">
+<div class="mb-3">
+<label class="form-label">Vehicle</label>
+<select name="vehicle" class="form-select" required>
+{% for vehicle in vehicles %}
+<option value="{{ vehicle.id }}">{{ vehicle.name }} ({{ vehicle.vehicle_type or '-' }})</option>
+{% endfor %}
+</select>
+</div>
+<div class="mb-3">
+<label class="form-label">Destination</label>
+<input type="text" name="destination" class="form-control" required>
+</div>
+<div class="mb-3">
+<label class="form-label">Shipment Time</label>
+<input type="datetime-local" name="shipment_time" class="form-control" required>
+</div>
+<button type="submit" class="btn btn-success">Schedule Shipment</button>
+</form>
+<hr>
+<h4 class="text-success mt-4">Scheduled Shipments</h4>
+<table class="table table-striped table-hover mt-2">
+<thead class="table-dark"><tr><th>Vehicle</th><th>Destination</th><th>Time</th><th>Status</th></tr></thead>
+<tbody>
+{% for shipment in shipments %}
+<tr>
+<td>{{ shipment.vehicle.name }}</td>
+<td>{{ shipment.destination }}</td>
+<td>{{ shipment.shipment_time.strftime('%Y-%m-%d %H:%M') }}</td>
+<td>{{ shipment.status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

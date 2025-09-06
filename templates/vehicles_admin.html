@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-lg p-4 mb-4">
+<h3 class="text-primary mb-3">Vehicle Management</h3>
+<form method="POST" action="{{ url_for('vehicles_admin') }}">
+<div class="row mb-3">
+<div class="col">
+<input type="text" name="name" class="form-control" placeholder="Vehicle Name" required>
+</div>
+<div class="col">
+<input type="text" name="vehicle_type" class="form-control" placeholder="Type">
+</div>
+<div class="col">
+<input type="text" name="license_plate" class="form-control" placeholder="License Plate">
+</div>
+<div class="col">
+<input type="number" step="any" name="last_lat" class="form-control" placeholder="Latitude">
+</div>
+<div class="col">
+<input type="number" step="any" name="last_lng" class="form-control" placeholder="Longitude">
+</div>
+</div>
+<button type="submit" class="btn btn-success">Add Vehicle</button>
+</form>
+<hr>
+<h4 class="text-success mt-4">Fleet</h4>
+<table class="table table-striped table-hover mt-2">
+<thead class="table-dark"><tr><th>Name</th><th>Type</th><th>Plate</th><th>Status</th></tr></thead>
+<tbody>
+{% for v in vehicles %}
+<tr>
+<td>{{ v.name }}</td>
+<td>{{ v.vehicle_type }}</td>
+<td>{{ v.license_plate }}</td>
+<td>{{ v.status }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}
